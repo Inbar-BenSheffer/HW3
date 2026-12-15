@@ -158,8 +158,14 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		double[] derivative_coefficients = new double[this.getDegree() - 1];
+
+		for (int i = 0; i < derivative_coefficients.length; i++)
+		{
+			derivative_coefficients[i] = (i+1)*this.getCoefficient(i+1);
+		}
+
+		return new Polynomial(derivative_coefficients);
 	}
 
 	/*
