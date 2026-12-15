@@ -67,7 +67,7 @@ public class Polynomial {
 
 
 		double[] new_coefficient = new double[n];
-		for (int i  = 0; i < n; i++)
+		for (int i  = 0; i <= n; i++)
 		{
 			if (i < this.coefficients.length)
 			{
