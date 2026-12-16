@@ -94,7 +94,7 @@ public class Polynomial {
 		int local_degree = this.getDegree();
 		int forien_degree = polynomial.getDegree();
 		int min_degree = Math.min(local_degree, forien_degree);
-		double[] new_coefficients = new double[Math.max(local_degree, forien_degree)];
+		double[] new_coefficients = new double[Math.max(local_degree, forien_degree)+1];
 		
 		for (int i = 0; i < new_coefficients.length; i++)
 		{
@@ -125,9 +125,9 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		double[] new_coefficients = new double[this.getDegree()];
+		double[] new_coefficients = new double[this.getDegree()+1];
 		
-		for (int i = 0; i < this.getDegree(); i++)
+		for (int i = 0; i <= this.getDegree(); i++)
 		{
 			new_coefficients[i] = this.getCoefficient(i)*a;
 		}
@@ -142,7 +142,7 @@ public class Polynomial {
 	public double computePolynomial(double x) {
 		double result = 0;
 
-		for (int i = 0; i < this.getDegree(); i++)
+		for (int i = 0; i <= this.getDegree(); i++)
 		{
 			result += this.getCoefficient(i)*Math.pow(x,i);
 		}
@@ -158,7 +158,7 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		double[] derivative_coefficients = new double[this.getDegree() - 1];
+		double[] derivative_coefficients = new double[this.getDegree()];
 
 		for (int i = 0; i < derivative_coefficients.length; i++)
 		{
