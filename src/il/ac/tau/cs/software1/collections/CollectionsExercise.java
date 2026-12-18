@@ -20,10 +20,9 @@ public class CollectionsExercise {
 		{
 			for (Character key : map.keySet())
 			{
-				helperMap.putIfAbsent(key, null);
+				helperMap.putIfAbsent(key, new HashMap<>());
 				for (String str : map.get(key))
 				{
-
 					Map<String, Integer> strMap = helperMap.get(key);
 					strMap.putIfAbsent(str, 0);
 					strMap.replace(str, strMap.get(str)+1);
