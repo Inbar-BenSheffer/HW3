@@ -34,7 +34,7 @@ public class A {
 
 	private void instanceSetTheBs(B b1, B b3, B b4, int k) {
 		if (b3.getI() > b1.getI()) {
-			b4.setI(l-k+B.I); // replace
+			b4.setI(l); // replace
 		}
 	}
 }
